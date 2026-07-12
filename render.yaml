@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ugolovny-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_SECURE_COOKIES
+        value: "1"
+      - key: FLASK_DEBUG
+        value: "0"
